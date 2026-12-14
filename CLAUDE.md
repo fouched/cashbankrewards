@@ -54,8 +54,8 @@ Outer loop (ATDD):
 
 Inner loop (TDD)
 1. Write ONE failing test (RED)
-2. Minimum code to pass   (GREEN)
-3. Refactor on green      (REFACTOR)
+2. Minimum code to pass (GREEN)
+3. Refactor on green (REFACTOR)
 4. Run ALL test, then next test
 
 NEVER write multiple tests before implementing.
