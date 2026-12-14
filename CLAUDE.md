@@ -63,13 +63,25 @@ NEVER modify a failing test. Fix the production code.
 
 ## Testing Standards
 
-- Acceptance: .../acceptance/ - @SpringBootTest + MockMvc
-- Domain: .../domain/ - plain JUnit + AssertJ, NO Spring
-- Repository: .../adapter/out/persistence/ = @DataJpaTest
+- Acceptance tests live in : .../acceptance/ - @SpringBootTest + MockMvc.
+- Acceptance tests: @SpringBootTest + MockMvc.
+- Domain tests: .../domain/ - plain JUnit + AssertJ, NO Spring.
+- Repository tests: .../adapter/out/persistence/ = @DataJpaTest.
+- Web testsL @WebMvcTest.
+- For money: isEqualByComparingTo("1.60").
+- Inline test data per test. No shared fixtures.
 
-Tests are executable specifications, not just checks.
-Use @Nested classes for grouping - even in unit tests.
-@DisplayName with business language on every class and method.
-Use AssertJ for all assertions.
-For money: isEqualByComparingTo("1.60").
-Inline test data per test. No shared fixtures.
+## AI Code Generation Risks
+
+Worthless tests: Watch for tautological assertions,
+assertNotNull() instead of value checks,
+tests that duplicate implementation logic.
+
+NEVER modify a test to make it pass. Fix the production code.
+No @Disabled, no loosened assertions, no swallowed exceptions.
+
+Outdated patterns: jakarta.* not javax.* . JUnit 5 only.
+Verbose Java: records over POJO's, pattern matching over if/else.
+Over-engineering: no interfaces with one impl (except hex ports).
+Complex workarounds: if a fix feels complex, stop and ask.
+
