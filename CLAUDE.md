@@ -71,6 +71,22 @@ NEVER modify a failing test. Fix the production code.
 - For money: isEqualByComparingTo("1.60").
 - Inline test data per test. No shared fixtures.
 
+## Architecture: Hexagonal (Ports & Adapters)
+- Domain 
+  - domain/ - Pure Java. NO Spring, NO framework dependencies.
+  - model/ - entities and value objects.
+  - service/ - business rules.
+- Application
+  - application/ - port/in/ and port/out/ interfaces.
+  - @Service orchestration only - no business logic here.
+- Adapters
+  - adapter/in/web/ - @RestController, DTOs only.
+  - adapter/out/persistence/ - JPA repos and entities (NOT in domain) 
+
+Domain NEVER imports org.springframework or jakarta.persistence.
+Controllers NEVER contain business logic.
+Dependencies flow inward: adapter → application → domain.
+
 ## AI Code Generation Risks
 
 Worthless tests: Watch for tautological assertions,
